@@ -15,6 +15,27 @@ Reference mockup for the designs below: https://claude.ai/artifact/CrxRgqYGsDz3Z
 - Possible later: album year and optional captions (captions are off by default; Abhiman removed them), a short line under the
   "Photography" title, full content-hash file names for published images (today Astro outputs `01.<hash>.webp`, which leaks nothing
   because sources are numbered).
+- **Idea (Abhiman, 2026-11-14), not designed yet: an open roll as one continuous IMAX-style reel.**
+  - The held roll becomes an endless strip of photos that scrolls without a start or an end (it loops round).
+  - Much bigger than today's strip, like an IMAX reel rather than 35mm.
+  - Whichever photo is in focus (at the middle) is shown larger than its neighbours.
+  - Scrolling has to be very smooth.
+  - Look at Inspora (https://www.inspora.design) for design inspiration before designing it. Abhiman also likes 21st.dev
+    (https://21st.dev) and "bencho dev", which his uncle told him about (name as he gave it; exact link not confirmed).
+  - Specific reference Abhiman sent: https://www.inspora.design/posts/interactive-folder-cards (by damien). Folder cards in
+    a pale grid; opening a folder fans its photographs outward over frosted surfaces, with a small close control. He hasn't
+    said yet what he wants taken from it (the fan-out on opening, the folder as a collection, or the general feel).
+  - Specific reference Abhiman sent: https://www.inspora.design/posts/portfolio-site-idea (by Mark Busch). A vertical stack
+    of image cards rolls through a narrow column on a pale page, like a wheel: the card at the middle is largest and faces
+    front, the ones above and below tilt away and overlap; a small name and link list sit alone in the left margin. This is
+    the closest match to the reel idea (endless, the one in focus bigger). It is also close to the rotating cylinder
+    carousel rejected below, so settle what is different this time before building.
+  - Specific reference Abhiman sent: https://www.inspora.design/posts/hanging-team-component (by Hayriye). Portrait cards
+    hang from a line on clips, with a name and role under each picture; the cards swing when touched and flip over. Not a
+    reel: it is nearer to prints hung up to dry, and could suit the portrait collections (named by person) or the people
+    on a future page. He hasn't said where he wants it used.
+  - Open questions: whether it replaces the current open roll and viewer or sits alongside them, and how it differs from the
+    rejected rotating cylinder carousel below.
 - Tried and rejected, don't rebuild: rotating cylinder carousel, contact-sheet grid, "SAFETY FILM"/ISO edge text, barcode, dust,
   scratches, gloss streaks, 3D twist in the sway, darkroom (black) background.
 
