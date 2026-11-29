@@ -33,6 +33,9 @@ npm run preview   # serve the production build
 Every push to `main` builds and deploys via `.github/workflows/pages.yml`. Pull requests run a build check.
 Google Analytics 4 loads only when the repository variable `GA_MEASUREMENT_ID` is set (ads and signals disabled).
 
+The November 9, 2026 Phase 1 launch record includes the Pages run, live checks, domain verification and rollback procedure.
+See the [Phase 1 deployment handoff](revamp/tasks/T12-deploy-cutover.md#phase-1-launch-on-2026-11-09).
+
 ## Security
 
 The site ships a strict Content-Security-Policy, self-hosts its fonts, and has no forms or server code.

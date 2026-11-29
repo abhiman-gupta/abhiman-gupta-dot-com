@@ -13,8 +13,8 @@ settings only he can change), and the rules the revamp build must follow.
 | --- | --- | --- |
 | Hosting | GitHub Pages, built by Actions, repo `abhiman-gupta/abhiman-gupta-dot-com` (public) | OK |
 | HTTPS | Certificate approved, **HTTPS enforced**, `http://` 301-redirects to `https://` | OK |
-| `www` subdomain | Redirects to the apex correctly, **but its DNS CNAME points to `abhimangupta27.github.io`, a GitHub username that no longer exists** (the account was renamed to `abhiman-gupta`) | **Fix now** |
-| Domain verification in GitHub | Not verified (`protected_domain_state: null`) | **Fix now** |
+| `www` subdomain | Authoritative DNS returned the corrected CNAME, `abhiman-gupta.github.io`. HTTPS requests to `www` redirected to the apex. | Done (2026-11-09) |
+| Domain verification in GitHub | GitHub Pages reported `abhimangupta.com` as verified under `abhiman-gupta`, with HTTPS enforced. | Done (2026-11-09) |
 | DNSSEC | Enabled (DS records present) | OK |
 | CAA record | None (any certificate authority may issue for the domain) | Should fix |
 | Email (Zoho) | MX → Zoho, SPF present (`~all`), DKIM present (`zmail` selector), **no DMARC record** | Should fix |
@@ -31,11 +31,10 @@ settings only he can change), and the rules the revamp build must follow.
 Ranked by how much harm each prevents. None of these depend on the revamp.
 
 **Must do**
-1. **Fix the `www` record.** At your DNS provider, change the `www` CNAME from `abhimangupta27.github.io` to
-   `abhiman-gupta.github.io`. *Why:* the old username is free for anyone to register. Whoever takes it could publish a
-   site that answers on `www.abhimangupta.com` (a "subdomain takeover").
-2. **Verify the domain in GitHub.** Your profile → Settings → Pages → *Add a domain* → add `abhimangupta.com` and create the
-   TXT record GitHub gives you. *Why:* once verified, no other GitHub account can attach your domain or its subdomains to their Pages site.
+1. **Corrected the `www` CNAME on 2026-11-09.** GoDaddy now points `www` to `abhiman-gupta.github.io`. It previously pointed
+   to the former account name, `abhimangupta27.github.io`.
+2. **Verified the domain on 2026-11-09.** Keep the TXT record at `_github-pages-challenge-abhiman-gupta.abhimangupta.com`
+   to maintain GitHub Pages verification. The [deployment handoff](tasks/T12-deploy-cutover.md#phase-1-launch-on-2026-11-09) records the launch checks.
 3. **Two-factor authentication everywhere**, preferably passkeys or an authenticator app (not SMS): GitHub, your domain
    registrar, Zoho Mail, and the Google account that owns Analytics. *Why:* an account takeover beats every other protection here.
 4. **Domain: auto-renew on, registrar lock on**, and make sure the registrar's contact email is one you read. *Why:* an expired or

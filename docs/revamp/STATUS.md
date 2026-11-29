@@ -28,7 +28,7 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 | T09 | Professional, Contact, 404, redirects, security.txt | T03 | in progress | | | Professional still "Coming soon"; no security.txt yet |
 | T10 | Motion + texture polish | T04–T06, T08, T09 | todo | | | |
 | T11 | Perf / a11y / SEO / security audit | T10 | in progress | | | SEO basics done 2026-11-10 (OG card, JSON-LD, sitemap, robots, security.txt); audit still to do, incl. globe weight and keyboard access |
-| T12 | Deploy + cutover | T11 | in progress | | | Phase 1 live on `main`; `explore` needs Abhiman's OK to merge |
+| T12 | Deploy + cutover | T11 | done | | [Phase 1 deployment handoff](tasks/T12-deploy-cutover.md#phase-1-launch-on-2026-11-09) | PR #4 deployed and live checks passed on 2026-11-09 |
 
 ## Decisions log
 
