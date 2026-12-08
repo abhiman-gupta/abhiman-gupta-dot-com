@@ -1,0 +1,70 @@
+---
+// Professional page header: title, summary, availability pill, logo links and the "Request résumé" email button.
+import { links } from "../data/professional";
+---
+<header class="page-head wrap">
+  <h1 class="page-title">Profess<em>ional</em></h1>
+</header>
+
+<section class="intro wrap" aria-label="Summary">
+  <p class="lead">
+    I’m a PhD student in Optical Sciences at the University of Arizona. My graduate work focuses on
+    polarization ray tracing, ocular imaging, and computer rendering.
+  </p>
+  <p class="lead">
+    I have previously completed internships in optical engineering and biomedical engineering (see more below).
+  </p>
+  <p class="status">
+    <span class="pulse" aria-hidden="true"></span>
+    <span class="status-text">I’m looking for a Summer 2027 internship!</span>
+  </p>
+  <div class="actions">
+    <ul class="logos" aria-label="Profiles">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} title={l.label}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d={l.path} /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {/* The address is assembled by the script below (same trick as the Home footer). Without JavaScript the link
+        goes to the Home contact section, which spells the address out. */}
+    <a class="resume-btn" id="resumeBtn" href="/#contact" data-u="olleh" data-d="moc.atpugnamihba">Request résumé</a>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById("resumeBtn") as HTMLAnchorElement | null;
+  if (btn?.dataset.u && btn.dataset.d) {
+    const flip = (t: string) => [...t].reverse().join("");
+    const address = `${flip(btn.dataset.u)}@${flip(btn.dataset.d)}`;
+    const subject = encodeURIComponent("Résumé request");
+    const body = encodeURIComponent("Hi Abhiman,\n\nCould you send me your résumé? I'm reaching out about:\n\n");
+    btn.href = `mailto:${address}?subject=${subject}&body=${body}`;
+  }
+</script>
+
+<style>
+  .intro { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 48px); display: grid; gap: 22px; justify-items: start; }
+  .lead { margin: 0; max-width: 48ch; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.42; }
+
+  /* Availability: a green pill with a slowly pulsing dot. Green is a deliberate exception to the monochrome UI
+     (Abhiman asked for it, 2026-12-07), used only here. */
+  .intro { --live: #1d6b43; --live-bg: #dfe8df; }
+  .status { margin: 0; display: inline-flex; align-items: center; gap: 12px; color: var(--live); background: var(--live-bg); border: 1px solid var(--live); border-radius: 99px; padding: 10px 18px 10px 14px; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+  .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
+  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--live); animation: pulse 2.4s var(--ease) infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3); opacity: 0; } }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+  .logos a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+  .logos a:hover, .logos a:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .resume-btn {
+    font: 600 0.74rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 15px 20px; border-radius: 99px; transition: opacity 0.2s;
+  }
+  .resume-btn:hover { opacity: 0.82; }
+  @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
+</style>

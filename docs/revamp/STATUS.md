@@ -63,6 +63,11 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 - 2026-11-10: Social preview = name + portrait card (`public/og.jpg`, rendered from `scripts/og/card.html` by `sh scripts/og/build.sh`),
   used on every page; pages can pass their own `image`. Home has schema.org `Person` JSON-LD (facts only). Sitemap is generated from
   the pages; `robots.txt` and `security.txt` (contact `hello@abhimangupta.com`) are in `public/`.
+- 2026-12-07 (`photography-folders`): `/photography/` is now **collections**: a grid of folder-shaped covers; one tap opens a
+  collection onto a pile of prints you tap or swipe through (prints underneath at 50%, every photo keeps its own shape, no viewer).
+  Replaces the film strips + globe page (and its `public/textures/`). Titles only on screen. `"hidden": true` in `location.json`
+  hides a collection (Sonoran Glow, Uzbekistan for now); "Balloon Festival 2026" is now **New Mexico** with 5 photos. Splitting
+  collections by year is planned.
 
 ## Security to-dos for Abhiman (details in `04-SECURITY.md` §2)
 

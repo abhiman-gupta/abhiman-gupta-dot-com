@@ -9,8 +9,9 @@
  *
  * A folder is a collection, so "name" can be anything: a place, a series ("Tucson Light"), a person for portraits.
  * When the name isn't the place, say where it was shot with "place": { "name": "Priya", "place": "Tucson", ... }.
- * Collections within about 25 km of each other share one marker on the globe.
- * "featured": true puts a collection on the floor of the photography page; every collection is on the globe either way.
+ * The place fields (and lat/lon) are kept for a map of where photos were taken; the photography page doesn't draw one now.
+ * "featured": true lists a collection first on the photography page.
+ * "hidden": true leaves a collection off every photography page (e.g. while it still has too few photos); its files stay.
  */
 import type { ImageMetadata } from "astro";
 import { geoArea, geoCentroid } from "d3-geo";
@@ -20,7 +21,7 @@ import type { Feature, Geometry, MultiPolygon, Polygon } from "geojson";
 import world from "world-atlas/countries-110m.json";
 import us from "us-atlas/states-10m.json";
 
-type Meta = { name?: string; place?: string; featured?: boolean; region?: string; country: string; lat?: number; lon?: number };
+type Meta = { name?: string; place?: string; featured?: boolean; hidden?: boolean; region?: string; country: string; lat?: number; lon?: number };
 
 const imageModules = import.meta.glob<{ default: ImageMetadata }>(
   "/photography/locations/*/*.{jpg,jpeg,png,webp,JPG,JPEG}",
@@ -33,9 +34,9 @@ export type Location = {
   slug: string;
   /** The collection's title: "name" if given, else the region, else the country. */
   name: string;
-  /** Where it was shot, for the globe: "place" if given, else the same as name. */
+  /** Where it was shot: "place" if given, else the same as name. */
   place: string;
-  /** Dropped on the floor of the photography page (the rest are reached from the globe). */
+  /** Listed first on the photography page. */
   featured: boolean;
   region?: string;
   country: string;
@@ -78,6 +79,7 @@ export function getLocations(): Location[] {
     const slug = path.split("/").at(-2)!;
     if (slug.startsWith("_")) continue;
     const meta = mod.default;
+    if (meta?.hidden === true) continue;
     const file = `photography/locations/${slug}/location.json`;
     if (!meta?.country) throw new Error(`${file} needs a "country".`);
 
