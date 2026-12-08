@@ -18,7 +18,7 @@ npm run preview   # serve the production build
 | `src/layouts/Base.astro` | Header, footer, security policy, analytics |
 | `src/lib/photos.ts` | Reads locations from `photography/locations/` at build time |
 | `src/styles/global.css` | Colors, type, layout |
-| `photography/locations/` | One folder per place, shown as a marker on the Photography globe (see `PHOTOGRAPHY_WORKFLOW.md`) |
+| `photography/locations/` | One folder per collection (photos named 01.jpg, 02.jpg, … plus `location.json`), shown on the Photography page. `"hidden": true` leaves one out, `"featured": true` lists it first |
 | `public/textures/earth.jpg` | Globe terrain: Natural Earth II, public domain (naturalearthdata.com) |
 | `docs/revamp/` | Design system, decisions, security notes and plans for future pages (`05-FUTURE.md`) |
 

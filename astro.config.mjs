@@ -17,7 +17,8 @@ export default defineConfig({
     "/cool-stuff/": "/recommended/",
     "/notes/": "/",
     "/contact/": "/#contact",
-    // Old per-album film-roll pages; photos now open from the globe.
+    // Old per-album film-roll pages, and the collections test page, which became /photography/.
+    "/photography/collections/": "/photography/",
     "/photography/tucson-light/": "/photography/",
     "/photography/albuquerque-balloon-festival/": "/photography/",
   },
