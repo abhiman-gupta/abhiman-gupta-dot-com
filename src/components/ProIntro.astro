@@ -1,6 +1,7 @@
 ---
 // Professional page header: title, summary, availability pill, logo links and the "Request résumé" email button.
 import { links } from "../data/professional";
+import StatusPill from "./StatusPill.astro";
 ---
 <header class="page-head wrap">
   <h1 class="page-title">Profess<em>ional</em></h1>
@@ -14,10 +15,7 @@ import { links } from "../data/professional";
   <p class="lead">
     I have previously completed internships in optical engineering and biomedical engineering (see more below).
   </p>
-  <p class="status">
-    <span class="pulse" aria-hidden="true"></span>
-    <span class="status-text">I’m looking for a Summer 2027 internship!</span>
-  </p>
+  <StatusPill />
   <div class="actions">
     <ul class="logos" aria-label="Profiles">
       {links.map((l) => (
@@ -49,14 +47,6 @@ import { links } from "../data/professional";
   .intro { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 48px); display: grid; gap: 22px; justify-items: start; }
   .lead { margin: 0; max-width: 48ch; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.42; }
 
-  /* Availability: a green pill with a slowly pulsing dot. Green is a deliberate exception to the monochrome UI
-     (Abhiman asked for it, 2026-12-07), used only here. */
-  .intro { --live: #1d6b43; --live-bg: #dfe8df; }
-  .status { margin: 0; display: inline-flex; align-items: center; gap: 12px; color: var(--live); background: var(--live-bg); border: 1px solid var(--live); border-radius: 99px; padding: 10px 18px 10px 14px; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
-  .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
-  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--live); animation: pulse 2.4s var(--ease) infinite; }
-  @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3); opacity: 0; } }
-
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
   .logos a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; transition: border-color 0.2s, background 0.2s, color 0.2s; }
@@ -66,5 +56,4 @@ import { links } from "../data/professional";
     background: var(--ink); color: var(--paper); padding: 15px 20px; border-radius: 99px; transition: opacity 0.2s;
   }
   .resume-btn:hover { opacity: 0.82; }
-  @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
 </style>

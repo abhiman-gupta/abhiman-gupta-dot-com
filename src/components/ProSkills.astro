@@ -1,0 +1,37 @@
+---
+// Skills section for the Professional page: one pill per skill area. Clicking a pill opens it in place, full width,
+// to show that area's skills (layout "G" from the skills test page, picked 2026-12-07, without count bubbles).
+// Uses <details>, so it needs no JavaScript and works with the keyboard.
+import { skillAreas } from "../data/professional";
+---
+<section class="skills-sec wrap" aria-labelledby="skills-title">
+  <h2 class="section-head" id="skills-title">Skills</h2>
+  <div class="pills">
+    {skillAreas.map((a) => (
+      <details class="pill">
+        <summary>{a.area}</summary>
+        <ul class="chips" aria-label={`${a.area} skills`}>
+          {a.skills.map((s, j) => <li style={`--k:${j}`}>{s}</li>)}
+        </ul>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .skills-sec { padding-block: clamp(52px, 7vw, 96px) 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; max-width: 1000px; align-items: flex-start; }
+  .pill { border: 1px solid var(--ink); border-radius: 30px; transition: background 0.25s; }
+  .pill summary { list-style: none; cursor: pointer; padding: 14px 22px; border-radius: 30px;
+    font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1 var(--display); letter-spacing: var(--d-track-sm); }
+  .pill summary::-webkit-details-marker { display: none; }
+  .pill summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .pill:hover { background: var(--mat); }
+  .pill[open] { flex-basis: 100%; background: var(--mat); border-radius: 22px; }
+
+  .chips { list-style: none; margin: 0; padding: 0 22px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font-size: 0.82rem; line-height: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
+  .pill[open] .chips li { animation: chip-in 0.35s var(--ease) both; animation-delay: calc(var(--k) * 35ms); }
+  @keyframes chip-in { from { opacity: 0; transform: translateY(4px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .pill[open] .chips li { animation: none; } }
+</style>

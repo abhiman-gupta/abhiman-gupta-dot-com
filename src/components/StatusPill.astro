@@ -1,0 +1,37 @@
+---
+// Availability pill: "I'm looking for a Summer 2027 internship!" with a slowly pulsing dot. Shown on Home and Professional.
+// Green is a deliberate exception to the monochrome UI (Abhiman asked for it, 2026-12-07), used only for this pill.
+interface Props {
+  /** Where the pill links to. Leave out for plain text (the Professional page, where the details already are). */
+  href?: string;
+  /** "lg" for the Home hero, where the text around it is bigger. */
+  size?: "md" | "lg";
+}
+const { href, size = "md" } = Astro.props;
+const Tag = href ? "a" : "p";
+---
+<Tag class:list={["status", size, { link: href }]} href={href}>
+  <span class="pulse" aria-hidden="true"></span>
+  <span class="status-text">I’m looking for a Summer 2027 internship!</span>
+  {href && <span class="arrow" aria-hidden="true">→</span>}
+</Tag>
+
+<style>
+  .status { --live: #1d6b43; --live-bg: #dfe8df;
+    margin: 0; display: inline-flex; align-items: center; gap: 12px; justify-self: start; width: fit-content;
+    color: var(--live); background: var(--live-bg); border: 1px solid var(--live); border-radius: 99px;
+    padding: 10px 18px 10px 14px; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+  @media (min-width: 861px) { .lg { font-size: 1.12rem; padding: 12px 22px 12px 18px; gap: 14px; } }
+  .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
+  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--live); animation: pulse 2.4s var(--ease) infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3); opacity: 0; } }
+
+  .link { transition: background 0.2s, color 0.2s; }
+  .link:hover { background: var(--live); color: var(--live-bg); }
+  .link:hover .pulse { background: var(--live-bg); }
+  .link:hover .pulse::after { border-color: var(--live-bg); }
+  .arrow { transition: transform 0.25s var(--ease); }
+  .link:hover .arrow { transform: translateX(3px); }
+
+  @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
+</style>

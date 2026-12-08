@@ -29,7 +29,7 @@ then a brief, designed summary of his path (not a résumé).
 
 > Hi, I'm Abhiman
 >
-> I'm a third-year PhD student working on the intersection of polarization ray tracing, computer rendering, and ophthalmology.
+> I'm a PhD student working on the intersection of polarization ray tracing, ocular imaging, and computer rendering. (Updated 2026-12-07 to match the Professional page.)
 
 Longer descriptions from the old site, for the Professional page if needed:
 - "Real-time computer rendering methods for applications in ophthalmology."

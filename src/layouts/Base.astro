@@ -1,7 +1,6 @@
 ---
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/bricolage-grotesque/standard.css"; // weight + width axes
+import "@fontsource-variable/funnel-sans";
 import "../styles/global.css";
 
 interface Props {
@@ -88,18 +87,22 @@ const nav = [
     <header class="site-header">
       <div class="wrap header-row">
         <a class="wordmark" href="/">Abhiman</a>
-        <nav class="nav" aria-label="Primary">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={current === item.key ? "page" : undefined}>{item.label}</a>
-          ))}
-        </nav>
-        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+        {/* Three-line menu button at every screen size (2026-12-07); it opens the full-screen menu below. */}
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </header>
-    <div class="menu" id="menu" hidden>
-      <button class="menu-close" id="menuClose">Close</button>
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-    </div>
+    <nav class="menu" id="menu" aria-label="Primary" hidden>
+      {/* Same row as the header, so the close button sits exactly where the menu button was. */}
+      <div class="wrap header-row menu-top">
+        <a class="wordmark" href="/">Abhiman</a>
+        <button class="menu-close" id="menuClose" aria-label="Close menu"><span class="x" aria-hidden="true"><span></span><span></span></span></button>
+      </div>
+      <div class="wrap menu-links">
+        {nav.map((item) => <a href={item.href} aria-current={current === item.key ? "page" : undefined}>{item.label}</a>)}
+      </div>
+    </nav>
 
     <main id="main">
       <slot />
@@ -120,9 +123,9 @@ const nav = [
       <div class="footer-row">
         {fullFooter && (
           <div class="links">
-            <a href="https://www.instagram.com/abhimangupta/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://www.linkedin.com/in/abhiman-gupta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://x.com/abhiman_gupta" target="_blank" rel="noopener noreferrer">X ↗</a>
+            <a href="https://www.instagram.com/abhimangupta/" target="_blank" rel="noopener noreferrer">Instagram ↗&#xFE0E;</a>
+            <a href="https://www.linkedin.com/in/abhiman-gupta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗&#xFE0E;</a>
+            <a href="https://x.com/abhiman_gupta" target="_blank" rel="noopener noreferrer">X ↗&#xFE0E;</a>
           </div>
         )}
         <p class="label">© {year} Abhiman Gupta</p>
@@ -132,11 +135,15 @@ const nav = [
     <script>
       const menu = document.getElementById("menu");
       const menuBtn = document.getElementById("menuBtn");
-      const close = () => { if (menu && menuBtn) { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } };
+      const close = () => {
+        if (menu && menuBtn) { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); }
+        document.documentElement.classList.remove("menu-open");
+      };
       menuBtn?.addEventListener("click", () => {
         if (!menu) return;
         menu.hidden = false;
         menuBtn.setAttribute("aria-expanded", "true");
+        document.documentElement.classList.add("menu-open"); // stops the page scrolling behind the menu
         document.getElementById("menuClose")?.focus();
       });
       document.getElementById("menuClose")?.addEventListener("click", close);
