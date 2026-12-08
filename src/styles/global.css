@@ -111,7 +111,7 @@ em, i { font-style: normal; }
   --hero-gap: clamp(20px, 3vw, 48px);
   container-type: inline-size;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--hero-gap);
-  padding-block: clamp(28px, 6vw, 80px) clamp(40px, 7vw, 110px); align-items: start;
+  padding-block: clamp(28px, 6vw, 80px) clamp(24px, 3.5vw, 56px); align-items: start;
 }
 .hero-text {
   --photo-w: calc((100cqw - 11 * var(--hero-gap)) * 5 / 12 + 4 * var(--hero-gap));
@@ -149,7 +149,7 @@ em, i { font-style: normal; }
 }
 
 /* Footer: full on Home, copyright only elsewhere */
-.footer { border-top: 1px solid var(--line); display: grid; gap: clamp(28px, 4vw, 48px); padding-block: clamp(64px, 10vw, 150px) calc(32px + env(safe-area-inset-bottom, 0px)); }
+.footer { border-top: 1px solid var(--line); display: grid; gap: clamp(28px, 4vw, 48px); padding-block: clamp(48px, 6vw, 96px) calc(32px + env(safe-area-inset-bottom, 0px)); }
 .footer-big { font: var(--d-weight) clamp(3rem, 11vw, 10rem)/0.9 var(--display); font-stretch: var(--d-stretch); letter-spacing: -0.04em; margin: 0; }
 .footer-big em { color: var(--muted); }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }

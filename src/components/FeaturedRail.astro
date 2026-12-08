@@ -46,7 +46,7 @@ const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead o
         <a class="card-link" href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined}>
           <div class="media">
             {c.imgs[0] ? (
-              <img src={c.imgs[0].src} srcset={c.imgs[0].srcset} sizes="(max-width: 700px) 80vw, 380px" alt="" loading="lazy" decoding="async"
+              <img src={c.imgs[0].src} srcset={c.imgs[0].srcset} sizes="(max-width: 700px) 80vw, 480px" alt="" loading="lazy" decoding="async"
                 data-focus={c.imgs[0].focus} />
             ) : (
               <p class="quote" aria-hidden="true">{c.title}</p>
@@ -90,7 +90,7 @@ const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead o
 </script>
 
 <style>
-  .featured-rail { padding-block: clamp(36px, 6vw, 80px) clamp(70px, 10vw, 140px); }
+  .featured-rail { padding-block: clamp(28px, 3vw, 44px) clamp(40px, 5vw, 72px); }
   .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .rail-nav { display: flex; gap: 8px; margin-bottom: clamp(28px, 4vw, 44px); }
   .rail-nav[hidden] { display: none; }
@@ -103,7 +103,10 @@ const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead o
   .rail { list-style: none; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 auto; max-width: 1520px; padding: 4px max(16px, var(--gutter)) 18px; scroll-padding-inline: max(16px, var(--gutter)); }
   .rail::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 clamp(260px, 80vw, 380px); scroll-snap-align: start; }
+  /* Cards grow to fill spare room in the row, up to 480px: wider than that the square picture gets too big for the screen and
+     the 868px Pocket Pol image starts to look soft on retina screens (tried filling the row on 2026-12-08: too wide, low-res).
+     When they overflow, there is no spare room, so they stay at their base width and the rail scrolls. */
+  .card { flex: 1 0 clamp(260px, 80vw, 380px); max-width: 480px; scroll-snap-align: start; }
   .card-link { display: flex; flex-direction: column; height: 100%; background: var(--mat); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
     transition: border-color 0.25s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
   .card-link:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35); }
