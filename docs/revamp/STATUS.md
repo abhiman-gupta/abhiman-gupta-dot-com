@@ -88,7 +88,8 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 
 ## Later (decided, not scheduled)
 
-- [ ] Move `@abhimangupta.com` email from Zoho to **iCloud+ Custom Email Domain**, then remove Zoho (steps in `04-SECURITY.md` §2, item 10).
+- [x] `@abhimangupta.com` email runs on **iCloud+ Custom Email Domain**; Zoho is gone (checked 2026-12-07: MX and SPF point to iCloud,
+  DMARC `p=none` and CAA `letsencrypt.org` are set). Next step there: move DMARC to `p=quarantine` once reports show only iCloud sending.
 
 ## Questions for Abhiman
 
@@ -107,7 +108,7 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 - [ ] Recommended lists: more X posts, articles, Shark Tank pitches (and books/apps/websites?), each with a one-line "why".
 - [ ] All `TODO(copy)` wording. We'll go through these together page by page.
 - 2026-12-07: Fonts changed to **Bricolage Grotesque** (headings: weight 600, 95% width, -0.015em tracking) + **Funnel Sans** (text),
-  picked by Abhiman in the font lab (`/lab/fonts/`, unlinked). Tokens `--display`, `--sans`, `--d-weight`, `--d-stretch`, `--d-track` in `global.css`.
+  picked by Abhiman in a font lab (removed after the pick, with its test fonts). Tokens `--display`, `--sans`, `--d-weight`, `--d-stretch`, `--d-track` in `global.css`.
 - 2026-12-07: Home: research line matches the Professional page (polarization ray tracing, ocular imaging, computer rendering); the green
   internship pill (shared `StatusPill`) sits under it and links to Professional, followed by the interests and photography lines;
   the featured project card shows on Home too.
@@ -120,3 +121,6 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
   Picked over an index list and a bento mosaic. The Professional page keeps its single "Featured projects" card.
 - 2026-12-07: Photography, open collection: "← All collections" is an outlined pill where the header wordmark sits; the collection
   name is centred, and floats halfway between that button and the top of the collection's tallest photo.
+- 2026-12-07: Home hero is lighter: name, research line and the internship pill beside the portrait; the interests and photography
+  lines moved below the portrait, before Featured, with the same wording and type (picked "D" from five test versions).
+  Featured photo cards show one headline photo each (set in `src/data/featured.ts`); the timeline dot on Professional glides.

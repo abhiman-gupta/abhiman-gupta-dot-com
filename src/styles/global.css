@@ -8,7 +8,7 @@
   --muted: #64635e;
   --line: #cfcdc6;
   --shadow: rgba(0, 0, 0, 0.18);
-  /* Fonts picked in the font lab (/lab/fonts/) on 2026-12-07: Bricolage Grotesque at weight 600, 95% width, -0.015em. */
+  /* Fonts picked in a font lab (since removed) on 2026-12-07: Bricolage Grotesque at weight 600, 95% width, -0.015em. */
   --display: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
   --sans: "Funnel Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --d-weight: 600;   /* headings */
@@ -121,6 +121,8 @@ em, i { font-style: normal; }
 .hero-name { font: var(--d-weight) clamp(3.3rem, 8.5vw, 6.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; text-wrap: balance; text-box: trim-start cap alphabetic; }
 .hero-name em { color: var(--muted); }
 .hero-lead { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; max-width: 38ch; margin: 0; }
+/* Interests and photography lines, below the portrait: same type as the hero text, same gap between lines. */
+.hero-more { display: grid; gap: clamp(18px, 2.4vw, 30px); padding-bottom: clamp(8px, 2vw, 24px); }
 .hero-lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--muted); transition: text-decoration-color 0.2s; }
 .hero-lead a:hover { text-decoration-color: var(--ink); }
 .hero-photo { grid-column: 8 / 13; margin: 0; min-width: 0; }

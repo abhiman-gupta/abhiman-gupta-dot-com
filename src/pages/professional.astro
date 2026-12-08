@@ -43,31 +43,75 @@ import { roles } from "../data/professional";
 
 <script>
   // Scroll progress along the track. One pixel position (--y, from the top of the track) drives the runner, the filled
-  // line and which roles are "reached", so they always agree. Near a role's dot the runner snaps onto it.
+  // line and which roles are "reached", so they always agree.
+  // Smoothness (Abhiman, 2026-12-07, "the dot scrolling can be smoother"): the runner used to jump onto a role's dot
+  // within 28px and jump off again, and it moved in steps with each mouse-wheel notch. Now:
+  //   1. Near a dot it slows down, settles on it and speeds back up (a smooth curve, no jump), so it still rests on each role.
+  //   2. It glides toward where the scroll says it should be (an ease of about 0.1s), which evens out wheel steps.
   const track = document.getElementById("track");
   const stops = track ? [...track.querySelectorAll<HTMLElement>(".stop")] : [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (track && !reduce) {
     track.classList.add("animated");
-    const NODE_C = 9; // centre of a role's dot, from the top of its role (top 2px + half of 14px)
-    const SNAP = 28;  // how close the runner gets before it snaps onto a dot (wider than the two dots touching, 18px)
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = track.getBoundingClientRect();
-      // Each dot's exact centre, from its real (sub-pixel) position. offsetTop rounds the role's top to whole pixels,
-      // which left the runner up to half a pixel off the dot it snapped to.
-      const centres = stops.map((s) => s.getBoundingClientRect().top - r.top + NODE_C);
-      let y = Math.min(r.height, Math.max(centres[0] ?? NODE_C, innerHeight * 0.55 - r.top));
-      for (const c of centres) {
-        if (Math.abs(y - c) < SNAP) { y = c; break; }
-      }
-      track.style.setProperty("--y", `${y.toFixed(3)}px`);
-      stops.forEach((s, i) => s.classList.toggle("reached", centres[i] <= y + 0.01));
+    const NODE_C = 9;  // centre of a role's dot, from the top of its role (top 2px + half of 14px)
+    const PULL = 36;   // how far from a dot the runner starts to slow down for it
+    const TAU = 110;   // glide time constant in ms: how quickly the runner catches up with the scroll
+
+    // Within PULL of a dot, d (distance from the dot) is reshaped so the runner lingers on the dot and leaves it smoothly:
+    // f(0) = 0 with zero speed, f(±PULL) = ±PULL with normal speed, so there is no jump or sudden change of speed at either end.
+    const ease = (d: number) => {
+      const x = Math.abs(d) / PULL;
+      return Math.sign(d) * PULL * (2 * x ** 3 - x ** 5);
     };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener("resize", update);
-    update();
+
+    let centres: number[] = [];
+    let height = 0;
+    const measure = () => {
+      const r = track.getBoundingClientRect();
+      // Each dot's exact (sub-pixel) centre; offsetTop rounds to whole pixels and left the runner a little off its dot.
+      centres = stops.map((s) => s.getBoundingClientRect().top - r.top + NODE_C);
+      height = r.height;
+    };
+    const target = () => {
+      const top = track.getBoundingClientRect().top;
+      let y = Math.min(height, Math.max(centres[0] ?? NODE_C, innerHeight * 0.55 - top));
+      for (const c of centres) {
+        if (Math.abs(y - c) < PULL) { y = c + ease(y - c); break; }
+      }
+      return y;
+    };
+
+    let y = NaN;
+    let last = 0;
+    let running = false;
+    const paint = () => {
+      track.style.setProperty("--y", `${y.toFixed(2)}px`);
+      stops.forEach((s, i) => s.classList.toggle("reached", centres[i] <= y + 0.5));
+    };
+    const frame = (now: number) => {
+      const goal = target();
+      const dt = Math.min(64, now - last || 16);
+      last = now;
+      y += (goal - y) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(goal - y) < 0.05) y = goal;
+      paint();
+      if (y !== goal) requestAnimationFrame(frame);
+      else running = false;
+    };
+    const kick = () => {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    };
+
+    measure();
+    y = target(); // start in place, no glide on page load
+    paint();
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", () => { measure(); kick(); });
+    // Text fades in as roles are reached, which doesn't move anything, but web fonts loading late can; re-measure then.
+    document.fonts?.ready.then(() => { measure(); kick(); });
   }
 </script>
 
