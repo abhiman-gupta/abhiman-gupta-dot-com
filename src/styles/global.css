@@ -1,4 +1,4 @@
-/* abhimangupta.com: monochrome, Bone background, DM Mono + DM Sans, no italics.
+/* abhimangupta.com: monochrome, Bone background, Bricolage Grotesque (headings) + Funnel Sans (text), no italics.
    Tokens follow docs/revamp/01-DESIGN-SYSTEM.md. The UI stays monochrome; the photos carry the colour. */
 :root {
   --paper: #ecebe6;
@@ -8,10 +8,13 @@
   --muted: #64635e;
   --line: #cfcdc6;
   --shadow: rgba(0, 0, 0, 0.18);
-  --display: "DM Mono", ui-monospace, Menlo, monospace;
-  --sans: "DM Sans Variable", "DM Sans", "Helvetica Neue", Arial, sans-serif;
-  --d-track: -0.07em;
-  --d-track-sm: -0.03em;
+  /* Fonts picked in the font lab (/lab/fonts/) on 2026-12-07: Bricolage Grotesque at weight 600, 95% width, -0.015em. */
+  --display: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Funnel Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --d-weight: 600;   /* headings */
+  --d-stretch: 95%;  /* headings: Bricolage has a width axis (75–100%) */
+  --d-track: -0.015em;
+  --d-track-sm: -0.007em;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(16px, 4vw, 56px);
   color-scheme: light;
@@ -68,30 +71,39 @@ em, i { font-style: normal; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
-.wordmark { font: 400 1.35rem/1 var(--display); letter-spacing: var(--d-track-sm); }
-.nav { display: flex; gap: clamp(16px, 2.4vw, 34px); font-size: 0.95rem; }
-.nav a { padding-block: 6px; color: var(--muted); transition: color 0.2s; }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
-@media (min-width: 1100px) {
-  .wordmark { font-size: 1.55rem; }
-  .nav { font-size: 1.06rem; }
-}
-.menu-btn { display: none; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; padding: 10px 0; }
-.menu {
-  position: fixed; inset: 0; z-index: 70; background: var(--paper);
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  padding: max(16px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
-}
-.menu a { font: 400 clamp(2.2rem, 11vw, 3.6rem)/1.15 var(--display); letter-spacing: var(--d-track); }
-.menu-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 22px); right: max(24px, env(safe-area-inset-right, 0px)); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; }
-@media (max-width: 760px) { .nav { display: none; } .menu-btn { display: block; } }
+.wordmark { font: var(--d-weight) 1.35rem/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track-sm); }
+@media (min-width: 1100px) { .wordmark { font-size: 1.55rem; } }
+/* Menu button: three lines, at every screen size. */
+.menu-btn, .menu-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--ink); }
+.bars { display: grid; gap: 6px; width: 26px; }
+.bars span { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.x { position: relative; width: 26px; height: 26px; }
+.x span { position: absolute; left: 0; top: 12px; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(45deg); transition: transform 0.3s var(--ease); }
+.x span + span { transform: rotate(-45deg); }
+.menu-close:hover .x span { transform: rotate(135deg); }
+.menu-close:hover .x span + span { transform: rotate(45deg); }
+
+/* Full-screen menu */
+.menu { position: fixed; inset: 0; z-index: 70; background: var(--paper); display: flex; flex-direction: column; overflow-y: auto; }
+.menu-top { flex: none; width: 100%; padding-top: env(safe-area-inset-top, 0px); }
+.menu-links { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+.menu-links a { font: var(--d-weight) clamp(2.6rem, 9vw, 6rem)/1.1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track);
+  width: fit-content; transition: color 0.2s, transform 0.35s var(--ease); }
+.menu-links a:hover { transform: translateX(8px); }
+.menu-links a[aria-current="page"] { color: var(--muted); }
+.menu:not([hidden]) .menu-links a { animation: menu-in 0.5s var(--ease) both; }
+.menu-links a:nth-child(2) { animation-delay: 60ms !important; }
+.menu-links a:nth-child(3) { animation-delay: 120ms !important; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(14px); } }
+.menu-open { overflow: hidden; }
 
 /* Page heads */
 .page-head { padding-block: clamp(36px, 7vw, 100px) clamp(28px, 4vw, 56px); display: grid; gap: 18px; }
-.page-title { font: 400 clamp(3rem, 10vw, 9rem)/0.92 var(--display); letter-spacing: var(--d-track); margin: 0; }
+.page-title { font: var(--d-weight) clamp(3rem, 10vw, 9rem)/0.92 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; }
 .page-title em { color: var(--muted); }
 /* Section headings inside a page (e.g. Experience, Featured project): a step below the page title, above role names. */
-.section-head { font: 400 clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); letter-spacing: var(--d-track); margin: 0 0 clamp(28px, 4vw, 44px); }
+.section-head { font: var(--d-weight) clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0 0 clamp(28px, 4vw, 44px); }
 
 /* Home hero. The heading's cap line sits level with the top of the head in the portrait:
    the photo spans 5 of 12 columns at 3:4, and the head starts 9.55% down it (measured from headshot.jpg). */
@@ -106,7 +118,7 @@ em, i { font-style: normal; }
   grid-column: 1 / 8; display: grid; align-content: start; gap: clamp(18px, 2.4vw, 30px); min-width: 0;
   padding-top: calc(var(--photo-w) * 4 / 3 * 0.0955);
 }
-.hero-name { font: 400 clamp(2.5rem, 6.2vw, 6.4rem)/1 var(--display); letter-spacing: var(--d-track); margin: 0; text-wrap: balance; text-box: trim-start cap alphabetic; }
+.hero-name { font: var(--d-weight) clamp(3.3rem, 8.5vw, 6.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; text-wrap: balance; text-box: trim-start cap alphabetic; }
 .hero-name em { color: var(--muted); }
 .hero-lead { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; max-width: 38ch; margin: 0; }
 .hero-lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--muted); transition: text-decoration-color 0.2s; }
@@ -114,9 +126,9 @@ em, i { font-style: normal; }
 .hero-photo { grid-column: 8 / 13; margin: 0; min-width: 0; }
 .hero-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 /* Desktop: bigger type to use the room beside the portrait. The heading fills its 7-column text area exactly
-   ("Hi, I'm Abhiman" is 7.95em wide in DM Mono with this tracking; 8.1 leaves a little slack so it never wraps). */
+   ("Hi, I'm Abhiman" is 5.88em wide in Bricolage 600 at 95% width with this tracking; 6.05 leaves a little slack so it never wraps). */
 @media (min-width: 861px) {
-  .hero-name { font-size: min(calc(((100cqw - 11 * var(--hero-gap)) * 7 / 12 + 6 * var(--hero-gap)) / 8.1), 7.5rem); }
+  .hero-name { font-size: min(calc(((100cqw - 11 * var(--hero-gap)) * 7 / 12 + 6 * var(--hero-gap)) / 6.05), 9rem); }
   .hero-lead { font-size: clamp(1.4rem, 2.3vw, 2.2rem); line-height: 1.38; }
 }
 @media (max-width: 860px) {
@@ -128,7 +140,7 @@ em, i { font-style: normal; }
 
 /* Footer: full on Home, copyright only elsewhere */
 .footer { border-top: 1px solid var(--line); display: grid; gap: clamp(28px, 4vw, 48px); padding-block: clamp(64px, 10vw, 150px) calc(32px + env(safe-area-inset-bottom, 0px)); }
-.footer-big { font: 400 clamp(3rem, 11vw, 10rem)/0.9 var(--display); letter-spacing: -0.04em; margin: 0; }
+.footer-big { font: var(--d-weight) clamp(3rem, 11vw, 10rem)/0.9 var(--display); font-stretch: var(--d-stretch); letter-spacing: -0.04em; margin: 0; }
 .footer-big em { color: var(--muted); }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .email { font-size: clamp(1.2rem, 2.4vw, 1.9rem); overflow-wrap: anywhere; }

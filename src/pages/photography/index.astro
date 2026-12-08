@@ -54,7 +54,7 @@ const data = JSON.stringify(collections.map(({ slug, name, photos }) => ({ slug,
 
   <div class="desk" id="desk" role="dialog" aria-modal="true" aria-labelledby="deskName" data-collections={data} hidden>
     <div class="desk-bar wrap">
-      <button class="desk-back" id="deskBack"><span aria-hidden="true">←</span> All collections</button>
+      <button class="desk-back" id="deskBack"><span class="arr" aria-hidden="true">←</span> All collections</button>
     </div>
     <div class="desk-title wrap">
       <h2 id="deskName" tabindex="-1"></h2>
@@ -138,16 +138,28 @@ const data = JSON.stringify(collections.map(({ slug, name, photos }) => ({ slug,
   /* ---------- Desk with the pile of prints ---------- */
   .desk {
     position: fixed; inset: 0; z-index: 60; background: var(--paper);
-    display: grid; grid-template-rows: auto auto 1fr auto;
+    display: grid; grid-template-rows: auto 1fr auto;
     padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
     animation: fade-in 0.25s var(--ease);
   }
   .desk > .wrap { width: 100%; }
-  .desk-bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
-  .desk-back { font-size: 0.95rem; padding: 10px 0; color: var(--muted); transition: color 0.2s; }
-  .desk-back:hover { color: var(--ink); }
-  .desk-title { padding-bottom: 8px; }
-  .desk-title h2 { margin: 0; font: 400 clamp(1.6rem, 4vw, 2.4rem)/1.05 var(--display); letter-spacing: var(--d-track-sm); outline: none; }
+  /* Top bar: the back control sits where the site header's wordmark sits (same 68px row, same left edge), as an
+     outlined pill so it reads as a button. The collection name is centred under it (Abhiman, 2026-12-07). */
+  .desk-bar { display: flex; align-items: center; min-height: 68px; padding-top: env(safe-area-inset-top, 0px); }
+  .desk-back {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px;
+    border: 1px solid var(--ink); border-radius: 99px; color: var(--ink);
+    font: 600 0.95rem/1 var(--sans); transition: background 0.2s, color 0.2s;
+  }
+  .desk-back .arr { font-size: 1.1rem; line-height: 1; transition: transform 0.3s var(--ease); }
+  .desk-back:hover { background: var(--ink); color: var(--paper); }
+  .desk-back:hover .arr { transform: translateX(-3px); }
+  /* The name floats over the pile, centred in the gap between the back button and the top of the photos (the script
+     sets --title-y from the tallest print in the collection, so it stays put while you go through it). text-box trims
+     the line to the letters' cap height and baseline, so the visible letters are what gets centred. */
+  .desk-title { position: absolute; left: 0; right: 0; top: var(--title-y, 76px); z-index: 1; text-align: center; pointer-events: none; }
+  .desk-title h2 { margin: 0; text-box: trim-both cap alphabetic; font: var(--d-weight) clamp(1.9rem, 4.6vw, 3rem)/1.05 var(--display); font-stretch: var(--d-stretch);
+    letter-spacing: var(--d-track); text-wrap: balance; outline: none; }
 
   .pile { position: relative; min-height: 0; overflow: visible; }
   .print {
@@ -298,10 +310,24 @@ const data = JSON.stringify(collections.map(({ slug, name, photos }) => ({ slug,
     desk.hidden = false;
     document.documentElement.style.overflow = "hidden";
     layout();
+    placeTitle();
     $("deskName").focus({ preventScroll: true });
     if (push) history.pushState({ collection: collection.slug }, "", `#${collection.slug}`);
     else history.replaceState({ collection: collection.slug }, "", `#${collection.slug}`);
   }
+
+  // Centre the collection name between the back button and the top of the tallest print (prints sit centred in the pile).
+  function placeTitle() {
+    if (!collection) return;
+    const title = $("deskName").parentElement!;
+    const tallest = Math.max(0, ...prints.map((p) => p.offsetHeight));
+    const pr = pile.getBoundingClientRect();
+    const above = $("deskBack").getBoundingClientRect().bottom;
+    const photoTop = pr.top + Math.max(0, (pr.height - tallest) / 2);
+    const y = (above + photoTop) / 2 - title.offsetHeight / 2;
+    desk.style.setProperty("--title-y", `${Math.max(above + 8, y).toFixed(1)}px`);
+  }
+  addEventListener("resize", placeTitle);
 
   function closeDesk() {
     desk.hidden = true;

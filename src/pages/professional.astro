@@ -1,17 +1,14 @@
 ---
 /**
  * Professional, concept A: "Dotted path". Roles hang off a dotted vertical line. As you scroll, the line fills in
- * and a dot travels down it; each role's ring fills once the dot has passed it. Skills show as bubbles under each role.
+ * and a dot travels down it; each role's ring fills once the dot has passed it. Skills live only in the Skills section
+ * below (ProSkills), not under each role (Abhiman's call, 2026-12-07).
  */
 import Base from "../layouts/Base.astro";
 import ProIntro from "../components/ProIntro.astro";
 import ProFeatured from "../components/ProFeatured.astro";
+import ProSkills from "../components/ProSkills.astro";
 import { roles } from "../data/professional";
-
-// Each role shows its first few skills; the rest sit behind a "+N more" chip (all show without JavaScript).
-// A list is only collapsed when that hides at least two skills, so there is never a "+1 more".
-const SHOW = 3;
-const folds = (n: number) => n - SHOW >= 2;
 ---
 <Base
   title="Professional · Abhiman Gupta"
@@ -27,47 +24,24 @@ const folds = (n: number) => n - SHOW >= 2;
       <span class="line fill" aria-hidden="true"></span>
       <span class="runner" aria-hidden="true"></span>
       <ol class="stops">
-      {roles.map((r, i) => (
+      {roles.map((r) => (
         <li class="stop">
           <span class="node" aria-hidden="true"></span>
           <h3 class="role">{r.role}</h3>
           <p class="org">{r.org}</p>
           <p class="line-text">{r.line}</p>
-          <ul class="skills" id={`skills-${i}`} aria-label="Skills">
-            {r.skills.map((s, j) => (
-              <li class={folds(r.skills.length) && j >= SHOW ? "extra" : undefined} style={folds(r.skills.length) && j >= SHOW ? `--k:${j - SHOW}` : undefined}>{s}</li>
-            ))}
-            {folds(r.skills.length) && (
-              <li class="more-li">
-                <button type="button" class="more" aria-expanded="false" aria-controls={`skills-${i}`} data-more={`+${r.skills.length - SHOW} more`}>
-                  +{r.skills.length - SHOW} more
-                </button>
-              </li>
-            )}
-          </ul>
         </li>
       ))}
       </ol>
     </div>
   </section>
 
+  <ProSkills />
+
   <ProFeatured />
 </Base>
 
 <script>
-  // "+N more" skill chips: collapse the extra skills, and expand or collapse them on click.
-  document.documentElement.classList.add("chips-js");
-  for (const btn of document.querySelectorAll<HTMLButtonElement>(".skills .more")) {
-    btn.addEventListener("click", () => {
-      const list = btn.closest(".skills");
-      const open = !list?.classList.contains("open");
-      list?.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "Show less" : btn.dataset.more ?? "";
-      dispatchEvent(new Event("resize")); // the role got taller or shorter: re-place the timeline runner
-    });
-  }
-
   // Scroll progress along the track. One pixel position (--y, from the top of the track) drives the runner, the filled
   // line and which roles are "reached", so they always agree. Near a role's dot the runner snaps onto it.
   const track = document.getElementById("track");
@@ -81,14 +55,15 @@ const folds = (n: number) => n - SHOW >= 2;
     const update = () => {
       ticking = false;
       const r = track.getBoundingClientRect();
-      const top = NODE_C;
-      let y = Math.min(r.height, Math.max(top, innerHeight * 0.55 - r.top));
-      for (const s of stops) {
-        const c = s.offsetTop + NODE_C;
+      // Each dot's exact centre, from its real (sub-pixel) position. offsetTop rounds the role's top to whole pixels,
+      // which left the runner up to half a pixel off the dot it snapped to.
+      const centres = stops.map((s) => s.getBoundingClientRect().top - r.top + NODE_C);
+      let y = Math.min(r.height, Math.max(centres[0] ?? NODE_C, innerHeight * 0.55 - r.top));
+      for (const c of centres) {
         if (Math.abs(y - c) < SNAP) { y = c; break; }
       }
-      track.style.setProperty("--y", `${y.toFixed(1)}px`);
-      for (const s of stops) s.classList.toggle("reached", s.offsetTop + NODE_C <= y + 0.5);
+      track.style.setProperty("--y", `${y.toFixed(3)}px`);
+      stops.forEach((s, i) => s.classList.toggle("reached", centres[i] <= y + 0.01));
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener("resize", update);
@@ -107,8 +82,11 @@ const folds = (n: number) => n - SHOW >= 2;
   .line.fill { background-image: radial-gradient(circle, var(--ink) 1.5px, transparent 1.8px); }
   .animated .line.fill { clip-path: inset(0 0 calc(100% - var(--y) + 9px) 0); }
   .runner { display: none; }
-  .animated .runner { display: block; position: absolute; left: calc(var(--x) - 5px); top: var(--y); width: 10px; height: 10px; margin-top: -5px;
-    border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--ink); }
+  /* The runner: a 1px ink ring around a 10px ink dot, with a paper gap between. One 22px box with a real border and the
+     dot drawn inside it (not box-shadow rings), so the ring and dot are always concentric. */
+  .animated .runner { display: block; position: absolute; left: calc(var(--x) - 11px); top: var(--y); width: 22px; height: 22px; margin-top: -11px;
+    border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); }
+  .animated .runner::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--ink); }
 
   .stop { position: relative; }
   .node { position: absolute; left: calc(-1 * clamp(36px, 5vw, 64px) + var(--x) - 7px); top: 2px; width: 14px; height: 14px; border-radius: 50%;
@@ -119,23 +97,7 @@ const folds = (n: number) => n - SHOW >= 2;
   .animated .stop.reached > :not(.node) { opacity: 1; transform: none; }
   .animated .stop:not(.reached) .node { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
 
-  .role { margin: 0; font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1.1 var(--display); letter-spacing: var(--d-track-sm); }
+  .role { margin: 0; font: var(--d-weight) clamp(1.5rem, 2.6vw, 2.2rem)/1.1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track-sm); }
   .org { margin: 6px 0 0; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
   .line-text { margin: 10px 0 0; max-width: 60ch; }
-  .skills { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .skills li:not(.more-li) { font-size: 0.82rem; line-height: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--mat); }
-
-  /* "+N more" chip. Hidden without JavaScript, where every skill already shows. */
-  .more-li { display: none; }
-  :global(.chips-js) .more-li { display: block; }
-  :global(.chips-js) .skills:not(.open) .extra { display: none; }
-  .more { font: 600 0.82rem/1 var(--sans); padding: 8px 12px; border: 1px solid var(--ink); border-radius: 99px; background: var(--ink); color: var(--paper);
-    cursor: pointer; transition: background 0.2s, color 0.2s; }
-  .more:hover { background: var(--paper); color: var(--ink); }
-  .more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .skills.open .more { background: transparent; color: var(--ink); }
-  .skills.open .more:hover { background: var(--ink); color: var(--paper); }
-  .skills.open .extra { animation: chip-in 0.35s var(--ease) both; animation-delay: calc(var(--k) * 35ms); }
-  @keyframes chip-in { from { opacity: 0; transform: translateY(4px) scale(0.96); } }
-  @media (prefers-reduced-motion: reduce) { .skills.open .extra { animation: none; } }
 </style>

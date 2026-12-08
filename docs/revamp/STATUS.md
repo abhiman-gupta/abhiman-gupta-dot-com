@@ -35,7 +35,7 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 - 2026-11-09: Monochrome UI; photos are the only color, plus an amber glow on hovered film.
 - 2026-11-09: Photography index is a darkroom drying line of real 35mm strips; every photo 4:3 or 3:4.
 - 2026-11-09: No @portraits.by.abhiman links (account being deleted).
-- 2026-11-09: Font: **DM Mono** (display) + **DM Sans** (text). No italics.
+- 2026-11-09: Font: **DM Mono** (display) + **DM Sans** (text). No italics. *(Superseded 2026-12-07, see below.)*
 - 2026-11-09: Header is "Abhiman" · Professional · Photography · Cool Stuff · Contact. Articles move to Phase 2 (no placeholder).
 - 2026-11-09: Start small. The Professional page is a short draft (path cards + publications) for Abhiman to refine.
 - 2026-11-09: Home hero = headshot (no caption, cropped 3:4, 1350 × 1800 from the top, less chest) + "Hi, I'm Abhiman" + his research line (verbatim in `03-CONTENT.md`). No hero links for now.
@@ -106,3 +106,17 @@ Statuses: `todo` · `in progress` · `blocked` · `review` · `done` · `superse
 - [ ] Keep the globe and merge `explore` into `main`?
 - [ ] Recommended lists: more X posts, articles, Shark Tank pitches (and books/apps/websites?), each with a one-line "why".
 - [ ] All `TODO(copy)` wording. We'll go through these together page by page.
+- 2026-12-07: Fonts changed to **Bricolage Grotesque** (headings: weight 600, 95% width, -0.015em tracking) + **Funnel Sans** (text),
+  picked by Abhiman in the font lab (`/lab/fonts/`, unlinked). Tokens `--display`, `--sans`, `--d-weight`, `--d-stretch`, `--d-track` in `global.css`.
+- 2026-12-07: Home: research line matches the Professional page (polarization ray tracing, ocular imaging, computer rendering); the green
+  internship pill (shared `StatusPill`) sits under it and links to Professional, followed by the interests and photography lines;
+  the featured project card shows on Home too.
+- 2026-12-07: Professional: skills are no longer listed under each role; one Skills section (between Experience and Featured projects) shows skill areas as pills that open in place
+  to list their skills (`ProSkills`, data `skillAreas`), picked from eight test layouts; no count bubbles.
+- 2026-12-07: Header is the "Abhiman" wordmark plus a three-line menu button at every screen size (no inline nav links); it opens
+  the full-screen menu, which marks the current page in grey. Home's project section is titled "Featured" (articles will join it later).
+- 2026-12-07: Home "Featured" is a card rail (`FeaturedRail`, list in `src/data/featured.ts`): Pocket Pol plus the New Mexico and
+  Ashley collections; swipes on phones, arrow buttons on desktop when it overflows; each card is tagged Project, Photos or Article.
+  Picked over an index list and a bento mosaic. The Professional page keeps its single "Featured projects" card.
+- 2026-12-07: Photography, open collection: "← All collections" is an outlined pill where the header wordmark sits; the collection
+  name is centred, and floats halfway between that button and the top of the collection's tallest photo.

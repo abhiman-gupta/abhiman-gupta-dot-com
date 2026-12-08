@@ -1,0 +1,140 @@
+---
+// Home "Featured" section: a row of cards that swipes sideways on phones (a sliver of the next card shows) and has
+// ← → buttons on desktop when the cards overflow. Each card carries its type (Project, Photos, Article).
+// What it shows is listed in src/data/featured.ts. Picked from three test layouts on 2026-12-07.
+import { getImage } from "astro:assets";
+import { featured as project } from "../data/professional";
+import { homeFeatured } from "../data/featured";
+import { getLocations } from "../lib/photos";
+
+type Img = { src: string; srcset?: string };
+// line and meta are optional: photo cards show only their title, the project card has no meta line (Abhiman, 2026-12-07).
+type Card = { type: "Project" | "Photos" | "Article"; title: string; line?: string; meta?: string; href: string; external: boolean; imgs: Img[] };
+
+const locations = getLocations();
+const cards: Card[] = await Promise.all(
+  homeFeatured.map(async (e): Promise<Card> => {
+    if (e.kind === "project") {
+      return { type: "Project", title: project.name, line: project.tagline, href: project.live, external: true, imgs: [{ src: project.image }] };
+    }
+    if (e.kind === "article") {
+      return { type: "Article", title: e.title, line: e.line, meta: e.meta, href: e.href, external: /^https?:/.test(e.href), imgs: e.image ? [{ src: e.image }] : [] };
+    }
+    const l = locations.find((x) => x.slug === e.slug);
+    if (!l) throw new Error(`src/data/featured.ts: no visible photo collection "${e.slug}" in photography/locations/.`);
+    const imgs = await Promise.all(
+      l.photos.slice(0, 3).map(async (p) => {
+        const i = await getImage({ src: p.image, widths: [400, 800, 1200], format: "webp", quality: 78 });
+        return { src: i.src, srcset: i.srcSet.attribute };
+      })
+    );
+    return { type: "Photos", title: l.name, href: `/photography/#${l.slug}`, external: false, imgs };
+  })
+);
+const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead of an emoji
+---
+<section class="featured-rail" aria-labelledby="featured-title">
+  <div class="wrap head-row">
+    {/* "Featured" rather than "Featured projects": articles and photos sit here too. */}
+    <h2 class="section-head" id="featured-title">Featured</h2>
+    <div class="rail-nav" id="railNav" hidden>
+      <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous" aria-controls="rail">←</button>
+      <button type="button" class="rail-btn" data-dir="1" aria-label="Next" aria-controls="rail">→</button>
+    </div>
+  </div>
+  <ul class="rail" id="rail">
+    {cards.map((c) => (
+      <li class:list={["card", `t-${c.type.toLowerCase()}`]}>
+        <a class="card-link" href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined}>
+          <div class="media">
+            {c.type === "Photos" ? (
+              <div class:list={["collage", `n-${c.imgs.length}`]}>
+                {c.imgs.map((m) => <img src={m.src} srcset={m.srcset} sizes="(max-width: 700px) 60vw, 300px" alt="" loading="lazy" decoding="async" />)}
+              </div>
+            ) : c.imgs[0] ? (
+              <img src={c.imgs[0].src} srcset={c.imgs[0].srcset} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <p class="quote" aria-hidden="true">{c.title}</p>
+            )}
+            <span class="tag">{c.type}</span>
+          </div>
+          <div class="body">
+            <h3 class="title">{c.title} <span class="arr" aria-hidden="true">{c.external ? NE : "→"}</span></h3>
+            {c.line && <p class="line">{c.line}</p>}
+            {c.meta && <p class="meta">{c.meta}</p>}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  // ← → buttons: shown only when the cards overflow (and on devices with a mouse); each scrolls one card and is
+  // disabled at its end. Phones swipe.
+  const rail = document.getElementById("rail");
+  const nav = document.getElementById("railNav");
+  const btns = nav ? [...nav.querySelectorAll<HTMLButtonElement>(".rail-btn")] : [];
+  const sync = () => {
+    if (!rail || !nav) return;
+    const max = rail.scrollWidth - rail.clientWidth;
+    nav.hidden = max <= 2;
+    btns[0].disabled = rail.scrollLeft <= 2;
+    btns[1].disabled = rail.scrollLeft >= max - 2;
+  };
+  for (const b of btns) b.addEventListener("click", () => {
+    const card = rail?.querySelector<HTMLElement>(".card");
+    rail?.scrollBy({ left: Number(b.dataset.dir) * ((card?.offsetWidth ?? 300) + 14), behavior: "smooth" });
+  });
+  rail?.addEventListener("scroll", sync, { passive: true });
+  addEventListener("resize", sync);
+  sync();
+</script>
+
+<style>
+  .featured-rail { padding-block: clamp(36px, 6vw, 80px) clamp(70px, 10vw, 140px); }
+  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .rail-nav { display: flex; gap: 8px; margin-bottom: clamp(28px, 4vw, 44px); }
+  .rail-nav[hidden] { display: none; }
+  @media (hover: none), (max-width: 760px) { .rail-nav { display: none; } }
+  .rail-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); font-size: 1.1rem; transition: background 0.2s, color 0.2s, opacity 0.2s; }
+  .rail-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .rail-btn:disabled { opacity: 0.25; cursor: default; }
+
+  /* The rail lines up with the page's text column but scrolls edge to edge. */
+  .rail { list-style: none; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 auto; max-width: 1520px; padding: 4px max(16px, var(--gutter)) 18px; scroll-padding-inline: max(16px, var(--gutter)); }
+  .rail::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 clamp(260px, 80vw, 380px); scroll-snap-align: start; }
+  .card-link { display: flex; flex-direction: column; height: 100%; background: var(--mat); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    transition: border-color 0.25s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  .card-link:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35); }
+  .card-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* Cards in the row share one height. The picture (at least 4:3) grows to take any extra height, so a card with less
+     text gets a taller picture rather than empty space under its title. */
+  .media { position: relative; aspect-ratio: 4 / 3; flex: 1 0 auto; background: #000; overflow: hidden; }
+  .media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .card-link:hover .media > img { transform: scale(1.03); }
+  .collage { display: grid; gap: 2px; height: 100%; background: var(--paper); }
+  .collage.n-2 { grid-template-columns: 1fr 1fr; }
+  .collage.n-3 { grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; }
+  .collage.n-3 img:first-child { grid-row: 1 / 3; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; }
+  .t-article .media:not(:has(img)) { background: var(--paper-2); display: flex; align-items: flex-end; padding: 22px; }
+  .quote { margin: 0; font: var(--d-weight) clamp(1.6rem, 6vw, 2.2rem)/1.05 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); color: var(--muted); }
+  .tag { position: absolute; top: 12px; left: 12px; font: 600 0.68rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 7px 10px; border-radius: 99px; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; }
+  .title { margin: 0; font: var(--d-weight) 1.35rem/1.15 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track-sm); }
+  .arr { display: inline-block; transition: transform 0.3s var(--ease); }
+  .card-link:hover .arr { transform: translate(2px, -2px); }
+  .line { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+  .meta { margin: auto 0 0; padding-top: 14px; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-link, .card-link:hover, .media > img, .card-link:hover .media > img { transition: none; transform: none; }
+  }
+</style>

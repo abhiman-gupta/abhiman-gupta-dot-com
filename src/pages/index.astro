@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import headshot from "../assets/images/headshot.jpg";
+import StatusPill from "../components/StatusPill.astro";
+import FeaturedRail from "../components/FeaturedRail.astro";
 
 // Structured data so search engines know this page is about a person (schema.org Person). Facts only, no marketing copy.
 const site = Astro.site!.href;
@@ -24,7 +26,7 @@ const person = {
 ---
 <Base
   title="Abhiman Gupta"
-  description="Abhiman Gupta: PhD student working on polarization ray tracing, computer rendering, and ophthalmology. Photographer."
+  description="Abhiman Gupta: PhD student working on polarization ray tracing, ocular imaging, and computer rendering. Photographer."
   current="home"
   fullFooter
 >
@@ -32,7 +34,8 @@ const person = {
   <section class="hero wrap" aria-label="Introduction">
     <div class="hero-text">
       <h1 class="hero-name"><em>Hi, I'm</em> Abhiman</h1>
-      <p class="hero-lead">I'm a PhD student working on the intersection of polarization ray tracing, computer rendering, and ophthalmology.</p>
+      <p class="hero-lead">I'm a PhD student working on the intersection of polarization ray tracing, ocular imaging, and computer rendering.</p>
+      <StatusPill href="/professional/" size="lg" />
       <p class="hero-lead">Outside of school, I’m interested in human health (particularly nutrition and resilience), lifestyle design, and financial markets.</p>
       <p class="hero-lead">I’ve also been taking photographs for over a decade, check them out on <a href="https://www.instagram.com/abhimangupta/" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="/photography/">here</a>.</p>
     </div>
@@ -40,4 +43,6 @@ const person = {
       <Image src={headshot} alt="Portrait of Abhiman Gupta" widths={[480, 720, 1080]} sizes="(max-width: 860px) 90vw, 40vw" loading="eager" />
     </figure>
   </section>
+
+  <FeaturedRail />
 </Base>

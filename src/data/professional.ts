@@ -1,5 +1,4 @@
 // Content for the Professional page. Facts come from Abhiman's internship profile; the wording is a draft he refines.
-// Skills that appear on more than one role are spelled the same way so the pages can match them.
 
 export const links = [
   {
@@ -19,7 +18,7 @@ export const links = [
   },
 ];
 
-export type Role = { role: string; org: string; when: string; line: string; skills: string[] };
+export type Role = { role: string; org: string; when: string; line: string };
 
 export const roles: Role[] = [
   {
@@ -27,21 +26,18 @@ export const roles: Role[] = [
     org: "Polarization Lab, University of Arizona",
     when: "2025 – now",
     line: "Building a corneal birefringence model for disease diagnosis and eye-tracking applications, and co-authoring a paper on record-time polarization rendering.",
-    skills: ["Polarization ray tracing", "Physically based rendering", "Computational optics", "Polarization imaging", "Image processing", "Python", "GPU kernel optimization", "Git", "AI coding agents (Claude Code, Codex)", "Technical writing"],
   },
   {
     role: "Optical Engineering Intern",
     org: "Alcon, Lake Forest, California",
     when: "2025",
     line: "Failure analysis and optical characterization of mid-infrared laser fibers for cataract surgery systems.",
-    skills: ["Optical fiber characterization", "Fiber coupling", "Root cause analysis", "Beam profiling", "Interferometry", "Laser systems", "Optical alignment"],
   },
   {
     role: "Biomedical Engineering Intern",
     org: "Microvascular Therapeutics, Tucson, Arizona",
     when: "2024",
     line: "Designed and toleranced components for a drug pressurization system and manufactured ultrasound contrast agents in an ISO Class 7 cleanroom.",
-    skills: ["SOLIDWORKS", "GD&T", "Cleanroom manufacturing", "MATLAB"],
   },
 ];
 
@@ -55,3 +51,30 @@ export const featured: Project = {
   live: "https://pocket-pol.abhimangupta.com",
   code: "https://github.com/abhiman-gupta/pocket-pol",
 };
+
+// Skills grouped by area: the only place skills are listed on the Professional page (not under each role).
+// Grouped by application, picked by Abhiman on 2026-12-07 (he dropped Root cause analysis everywhere). He adds, removes and renames.
+export type SkillArea = { area: string; skills: string[] };
+
+export const skillAreas: SkillArea[] = [
+  {
+    area: "Lasers & Fibers",
+    skills: ["Laser systems", "Fiber coupling", "Optical fiber characterization", "Beam profiling"],
+  },
+  {
+    area: "Optical Testing",
+    skills: ["Optical alignment", "Interferometry", "Polarization imaging"],
+  },
+  {
+    area: "Rendering & Simulation",
+    skills: ["Polarization ray tracing", "Physically based rendering", "Computational optics", "GPU kernel optimization", "Image processing"],
+  },
+  {
+    area: "Software",
+    skills: ["Python", "MATLAB", "Git", "AI coding agents (Claude Code, Codex)"],
+  },
+  {
+    area: "Hardware & Documentation",
+    skills: ["SOLIDWORKS", "GD&T", "Cleanroom manufacturing", "Technical writing"],
+  },
+];
