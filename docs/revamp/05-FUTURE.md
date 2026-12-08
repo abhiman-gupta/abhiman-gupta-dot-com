@@ -51,10 +51,11 @@ Designed in the mockup's Professional view; build when Abhiman decides the conte
   Barrett scholarship (resolve the 2024 vs 2025 award years first), Google Scholar link.
 - Data-driven (`src/data/professional.yaml` or similar) so sections can be added or removed without code changes.
 
-## Cool Stuff (now: Shark Tank section with the Polygons video)
+## Cool Stuff / Recommended (now: favorite articles, then favorite X posts)
 
-- **Shark Tank pitches:** live as embedded YouTube videos (`youtube-nocookie.com`). Add more by repeating the `<figure class="video">`
-  block in `src/pages/cool-stuff.astro` (or move the list to a data file once there are a few).
+- **Shark Tank pitches (parked, removed from the live page 2026-12-07):** bring back as a section in
+  `src/data/recommended.json` once there are more. Saved pick:
+  - Polygons · Two sheets that fold into six measuring spoons · https://www.youtube.com/watch?v=xm1ShtnwIgU
 - **Later sections, already designed in the mockup** (one layout per object type, all monochrome):
   - **Books:** spines on a shelf, black-to-off-white shades, title vertical in DM Mono; tap pulls a spine out and shows a one-line note.
   - **Apps:** home-screen grid of monochrome rounded icons (initials in DM Mono or greyscale real icons) with names.

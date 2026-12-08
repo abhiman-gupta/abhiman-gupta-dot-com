@@ -25,7 +25,7 @@ npm run preview   # serve the production build
 ## Common edits
 
 - **Photos:** follow `PHOTOGRAPHY_WORKFLOW.md`.
-- **Recommended** (X posts, articles, Shark Tank pitches): one line each in `src/data/recommended.json`.
+- **Recommended** (articles, X posts; Shark Tank pitches parked in `docs/revamp/05-FUTURE.md`): one line each in `src/data/recommended.json`.
 - **Home text:** `src/pages/index.astro`.
 
 ## Deploy

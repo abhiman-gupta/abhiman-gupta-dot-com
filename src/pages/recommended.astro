@@ -11,7 +11,7 @@ type Section = { title: string; items: Item[] };
 const sections = (data.sections as Section[]).map((s, i) => ({ ...s, id: `list-${i + 1}` }));
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 ---
-<Base title="Recommended · Abhiman Gupta" description="Favorite X posts, articles, and Shark Tank pitches, picked by Abhiman Gupta." current="recommended">
+<Base title="Recommended · Abhiman Gupta" description="Favorite articles and X posts, picked by Abhiman Gupta." current="recommended">
   <header class="page-head wrap">
     <h1 class="page-title">Recommend<em>ed</em></h1>
   </header>

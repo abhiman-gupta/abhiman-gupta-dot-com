@@ -90,6 +90,8 @@ em, i { font-style: normal; }
 .page-head { padding-block: clamp(36px, 7vw, 100px) clamp(28px, 4vw, 56px); display: grid; gap: 18px; }
 .page-title { font: 400 clamp(3rem, 10vw, 9rem)/0.92 var(--display); letter-spacing: var(--d-track); margin: 0; }
 .page-title em { color: var(--muted); }
+/* Section headings inside a page (e.g. Experience, Featured project): a step below the page title, above role names. */
+.section-head { font: 400 clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); letter-spacing: var(--d-track); margin: 0 0 clamp(28px, 4vw, 44px); }
 
 /* Home hero. The heading's cap line sits level with the top of the head in the portrait:
    the photo spans 5 of 12 columns at 3:4, and the head starts 9.55% down it (measured from headshot.jpg). */
