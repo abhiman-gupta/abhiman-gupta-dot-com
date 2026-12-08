@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 // Every .astro page except the 404, dynamic routes and unlinked experiments. New pages are picked up automatically.
-const EXPERIMENTS: string[] = ["photography/folders"];
+const EXPERIMENTS: string[] = ["photography/collections"];
 const pages = Object.keys(import.meta.glob("./**/*.astro"))
   .filter((file) => !file.includes("404") && !file.includes("[") && !EXPERIMENTS.some((e) => file.includes(e)))
   .map((file) => file.replace(/^\.\//, "").replace(/(index)?\.astro$/, "").replace(/([^/])$/, "$1/"))
