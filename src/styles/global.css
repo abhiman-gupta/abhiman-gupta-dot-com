@@ -122,20 +122,28 @@ em, i { font-style: normal; }
 .hero-name em { color: var(--muted); }
 .hero-lead { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; max-width: 38ch; margin: 0; }
 /* Interests and photography lines, below the portrait: same type as the hero text, same gap between lines. */
-.hero-more { display: grid; gap: clamp(18px, 2.4vw, 30px); padding-bottom: clamp(8px, 2vw, 24px); }
+.hero-more { grid-column: 1 / 8; display: grid; align-content: end; gap: clamp(18px, 2.4vw, 30px); min-width: 0; }
 .hero-lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--muted); transition: text-decoration-color 0.2s; }
 .hero-lead a:hover { text-decoration-color: var(--ink); }
-.hero-photo { grid-column: 8 / 13; margin: 0; min-width: 0; }
+.hero-photo { grid-column: 8 / 13; grid-row: 1 / span 2; margin: 0; min-width: 0; }
 .hero-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 /* Desktop: bigger type to use the room beside the portrait. The heading fills its 7-column text area exactly
    ("Hi, I'm Abhiman" is 5.88em wide in Bricolage 600 at 95% width with this tracking; 6.05 leaves a little slack so it never wraps). */
 @media (min-width: 861px) {
   .hero-name { font-size: min(calc(((100cqw - 11 * var(--hero-gap)) * 7 / 12 + 6 * var(--hero-gap)) / 6.05), 9rem); }
   .hero-lead { font-size: clamp(1.4rem, 2.3vw, 2.2rem); line-height: 1.38; }
+  /* Beside the portrait the personal lines step down a size so both groups fit the photo's height,
+     with a clear break above them so they read as a second thought, not more of the research line. */
+  .hero-more { margin-top: clamp(16px, 2.5vw, 48px); }
+  .hero-more .hero-lead { font-size: clamp(1.15rem, 1.75vw, 1.7rem); max-width: 40ch; }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; align-items: start; }
-  .hero-text, .hero-photo { grid-column: 1 / -1; }
+  .hero-text, .hero-photo, .hero-more { grid-column: 1 / -1; }
+  .hero-photo { grid-row: auto; }
+  /* Keep the phone spacing as it was when these lines were their own section after the hero. */
+  .hero { padding-bottom: clamp(8px, 2vw, 24px); }
+  .hero-more { margin-top: calc(clamp(40px, 7vw, 110px) - var(--hero-gap)); }
   .hero-text { padding-top: 0; }
   .hero-photo { width: min(100%, 56svh); }
 }
