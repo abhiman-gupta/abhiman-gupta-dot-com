@@ -11,7 +11,7 @@ import { skillAreas } from "../data/professional";
       <details class="pill">
         <summary>{a.area}</summary>
         <ul class="chips" aria-label={`${a.area} skills`}>
-          {a.skills.map((s, j) => <li style={`--k:${j}`}>{s}</li>)}
+          {a.skills.map((s) => <li>{s}</li>)}
         </ul>
       </details>
     ))}
@@ -31,7 +31,14 @@ import { skillAreas } from "../data/professional";
 
   .chips { list-style: none; margin: 0; padding: 0 22px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chips li { font-size: 0.82rem; line-height: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
-  .pill[open] .chips li { animation: chip-in 0.35s var(--ease) both; animation-delay: calc(var(--k) * 35ms); }
+  /* Chips arrive one after another. The delay comes from each chip's place in the list here, not a style attribute,
+     because the Content-Security-Policy (style-src 'self') blocks style attributes. */
+  .pill[open] .chips li { animation: chip-in 0.35s var(--ease) both; }
+  .chips li:nth-child(2) { animation-delay: 35ms; }
+  .chips li:nth-child(3) { animation-delay: 70ms; }
+  .chips li:nth-child(4) { animation-delay: 105ms; }
+  .chips li:nth-child(5) { animation-delay: 140ms; }
+  .chips li:nth-child(n + 6) { animation-delay: 175ms; }
   @keyframes chip-in { from { opacity: 0; transform: translateY(4px) scale(0.96); } }
   @media (prefers-reduced-motion: reduce) { .pill[open] .chips li { animation: none; } }
 </style>

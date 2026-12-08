@@ -16,8 +16,8 @@ settings only he can change), and the rules the revamp build must follow.
 | `www` subdomain | Authoritative DNS returned the corrected CNAME, `abhiman-gupta.github.io`. HTTPS requests to `www` redirected to the apex. | Done (2026-11-09) |
 | Domain verification in GitHub | GitHub Pages reported `abhimangupta.com` as verified under `abhiman-gupta`, with HTTPS enforced. | Done (2026-11-09) |
 | DNSSEC | Enabled (DS records present) | OK |
-| CAA record | None (any certificate authority may issue for the domain) | Should fix |
-| Email (Zoho) | MX → Zoho, SPF present (`~all`), DKIM present (`zmail` selector), **no DMARC record** | Should fix |
+| CAA record | `0 issue "letsencrypt.org"` (added by 2026-12-07) | OK |
+| Email (iCloud+) | MX → iCloud, SPF `include:icloud.com ~all`, DMARC `p=none` with reports to hello@ (checked 2026-12-07) | OK; tighten DMARC later |
 | IPv6 | No AAAA records for GitHub Pages | Nice to have |
 | Security headers | Only `server: GitHub.com`. No HSTS, CSP, X-Frame-Options, etc. GitHub Pages doesn't allow custom headers | Known limit (see §3) |
 | Branch protection / rulesets on `main` | None | Should fix |
@@ -42,10 +42,10 @@ Ranked by how much harm each prevents. None of these depend on the revamp.
 
 **Should do**
 
-5. **Add a DMARC record** so others can't easily send email pretending to be `@abhimangupta.com`. Start in monitor mode:
+5. **Done (DMARC in monitor mode, checked 2026-12-07); next, tighten it.** Original step: **Add a DMARC record** so others can't easily send email pretending to be `@abhimangupta.com`. Start in monitor mode:
    `_dmarc.abhimangupta.com TXT "v=DMARC1; p=none; rua=mailto:<your address>"`. Once reports show only Zoho sending, move to
-   `p=quarantine`. Optionally tighten SPF from `~all` to `-all` at the same time.
-6. **Add a CAA record** so only GitHub Pages' certificate authority can issue certificates for your domain:
+   `p=quarantine` (now: once reports show only iCloud sending). Optionally tighten SPF from `~all` to `-all` at the same time.
+6. **Done (checked 2026-12-07).** **Add a CAA record** so only GitHub Pages' certificate authority can issue certificates for your domain:
    `abhimangupta.com CAA 0 issue "letsencrypt.org"`. (Update this if you ever move hosting, e.g. to Cloudflare.)
 7. **Repo settings** (I can do these with your OK): turn on Dependabot alerts and security updates, keep secret scanning and
    push protection on, and add a ruleset for `main` that blocks force-pushes and branch deletion.
@@ -56,7 +56,7 @@ Ranked by how much harm each prevents. None of these depend on the revamp.
 **Nice to have**
 
 9. Add GitHub Pages' AAAA (IPv6) records for the apex (listed in GitHub's custom-domain docs).
-10. **Done (checked 2026-11-10): domain email runs on iCloud+ Custom Email Domain** (MX, SPF and DKIM point to iCloud; Zoho records are gone; DMARC is still missing, see item 5). History: Abhiman has iCloud+, which includes custom email domains, so
+10. **Done (checked 2026-11-10): domain email runs on iCloud+ Custom Email Domain** (MX, SPF and DKIM point to iCloud; Zoho records are gone; DMARC added in monitor mode, see item 5). History: Abhiman has iCloud+, which includes custom email domains, so
     `@abhimangupta.com` mail could run through iCloud Mail instead of Zoho. Setup happens in iCloud settings (Custom Email Domain), and Apple gives
     the exact MX, SPF, DKIM and verification records to add at the DNS provider. Caveats: the domain's MX records can point to only one mail
     provider, so switching replaces Zoho (move any mail you want to keep first). At switch time: remove Zoho's MX records, its SPF include
