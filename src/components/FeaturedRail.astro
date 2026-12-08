@@ -26,7 +26,7 @@ const cards: Card[] = await Promise.all(
     const p = e.photo ? l.photos.find((x) => x.file === e.photo) : l.photos[0];
     if (!p) throw new Error(`src/data/featured.ts: no photo "${e.photo}" in photography/locations/${e.slug}/ (it has ${l.photos.map((x) => x.file).join(", ")}).`);
     const i = await getImage({ src: p.image, widths: [400, 800, 1200], format: "webp", quality: 78 });
-    return { type: "Photos", title: l.name, href: `/photography/#${l.slug}`, external: false, imgs: [{ src: i.src, srcset: i.srcSet.attribute, focus: e.focus }] };
+    return { type: "Photos", title: e.title ?? l.name, href: `/photography/#${l.slug}`, external: false, imgs: [{ src: i.src, srcset: i.srcSet.attribute, focus: e.focus }] };
   })
 );
 const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead of an emoji
