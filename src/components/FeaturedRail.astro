@@ -51,7 +51,6 @@ const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead o
             ) : (
               <p class="quote" aria-hidden="true">{c.title}</p>
             )}
-            <span class="tag">{c.type}</span>
           </div>
           <div class="body">
             <h3 class="title">{c.title} <span class="arr" aria-hidden="true">{c.external ? NE : "→"}</span></h3>
@@ -119,16 +118,13 @@ const NE = "↗︎"; // U+FE0E keeps the arrow a plain glyph on iPhone instead o
   .card-link:hover .media > img { transform: scale(1.03); }
   .t-article .media:not(:has(img)) { background: var(--paper-2); display: flex; align-items: flex-end; padding: 22px; }
   .quote { margin: 0; font: var(--d-weight) clamp(1.6rem, 6vw, 2.2rem)/1.05 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); color: var(--muted); }
-  .tag { position: absolute; top: 12px; left: 12px; font: 600 0.68rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
-    padding: 7px 10px; border-radius: 99px; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
   .body { padding: 18px 20px 20px; display: flex; flex-direction: column; }
   .title { margin: 0; font: var(--d-weight) 1.35rem/1.15 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track-sm); }
   .arr { display: inline-block; transition: transform 0.3s var(--ease); }
   .card-link:hover .arr { transform: translate(2px, -2px); }
   .line { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-  .meta { margin: auto 0 0; padding-top: 14px; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .meta { margin: auto 0 0; padding-top: 14px; font-size: 0.92rem; line-height: 1.4; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
     .card-link, .card-link:hover, .media > img, .card-link:hover .media > img { transition: none; transform: none; }
