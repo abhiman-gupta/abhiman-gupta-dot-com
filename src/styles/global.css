@@ -100,8 +100,7 @@ em, i { font-style: normal; }
 
 /* Page heads */
 .page-head { padding-block: clamp(36px, 7vw, 100px) clamp(28px, 4vw, 56px); display: grid; gap: 18px; }
-.page-title { font: var(--d-weight) clamp(3rem, 10vw, 9rem)/0.92 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; }
-.page-title em { color: var(--muted); }
+.page-title { font: var(--d-weight) clamp(2.4rem, 5.2vw, 4.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; }
 /* Section headings inside a page (e.g. Experience, Featured project): a step below the page title, above role names. */
 .section-head { font: var(--d-weight) clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0 0 clamp(28px, 4vw, 44px); }
 
@@ -119,7 +118,6 @@ em, i { font-style: normal; }
   padding-top: calc(var(--photo-w) * 4 / 3 * 0.0955);
 }
 .hero-name { font: var(--d-weight) clamp(3.3rem, 8.5vw, 6.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; text-wrap: balance; text-box: trim-start cap alphabetic; }
-.hero-name em { color: var(--muted); }
 .hero-lead { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; max-width: 38ch; margin: 0; }
 /* Interests and photography lines, below the portrait: same type as the hero text, same gap between lines. */
 .hero-more { grid-column: 1 / 8; display: grid; align-content: end; gap: clamp(18px, 2.4vw, 30px); min-width: 0; }
@@ -150,8 +148,7 @@ em, i { font-style: normal; }
 
 /* Footer: full on Home, copyright only elsewhere */
 .footer { border-top: 1px solid var(--line); display: grid; gap: clamp(28px, 4vw, 48px); padding-block: clamp(48px, 6vw, 96px) calc(32px + env(safe-area-inset-bottom, 0px)); }
-.footer-big { font: var(--d-weight) clamp(3rem, 11vw, 10rem)/0.9 var(--display); font-stretch: var(--d-stretch); letter-spacing: -0.04em; margin: 0; }
-.footer-big em { color: var(--muted); }
+.footer-big { font: var(--d-weight) clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .email { font-size: clamp(1.2rem, 2.4vw, 1.9rem); overflow-wrap: anywhere; }
 .copy-btn { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); padding: 10px 14px; border-radius: 99px; }
