@@ -50,9 +50,7 @@ em, i { font-style: normal; }
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; padding: 8px 12px; background: var(--ink); color: var(--paper); transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 .label {
-  font: 600 0.72rem/1.3 var(--sans);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font: 500 0.92rem/1.4 var(--sans);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   margin: 0;
@@ -151,7 +149,7 @@ em, i { font-style: normal; }
 .footer-big { font: var(--d-weight) clamp(2rem, 4.2vw, 3.4rem)/1 var(--display); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); margin: 0; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .email { font-size: clamp(1.2rem, 2.4vw, 1.9rem); overflow-wrap: anywhere; }
-.copy-btn { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); padding: 10px 14px; border-radius: 99px; }
+.copy-btn { font: 500 0.92rem/1 var(--sans); border: 1px solid var(--line); padding: 10px 14px; border-radius: 99px; }
 .copy-btn:hover { border-color: var(--ink); }
 .footer-row { display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
 .footer-row .links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
@@ -161,7 +159,7 @@ em, i { font-style: normal; }
 
 /* Coming soon / simple content */
 .soon { border-top: 1px solid var(--line); padding-block: clamp(40px, 8vw, 110px) clamp(70px, 10vw, 150px); }
-.soon p { margin: 0; font: 500 clamp(1.4rem, 3vw, 2.4rem)/1.1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.soon p { margin: 0; font: 500 clamp(1.4rem, 3vw, 2.4rem)/1.1 var(--display); letter-spacing: var(--d-track); color: var(--muted); }
 
 /* 404 */
 .notfound { padding-block: clamp(60px, 12vw, 180px); display: grid; gap: 22px; justify-items: start; }
