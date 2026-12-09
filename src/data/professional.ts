@@ -25,19 +25,19 @@ export const roles: Role[] = [
     role: "Graduate Research Assistant",
     org: "Polarization Lab, University of Arizona",
     when: "2025 – now",
-    line: "Building a corneal birefringence model for disease diagnosis and eye-tracking applications, and co-authoring a paper on record-time polarization rendering.",
+    line: "Building a polarization ray-tracing model of the cornea that reproduces in-vivo Mueller matrix images, and co-designed a GPU-accelerated polarization renderer.",
   },
   {
     role: "Optical Engineering Intern",
     org: "Alcon, Lake Forest, California",
     when: "2025",
-    line: "Failure analysis and optical characterization of mid-infrared laser fibers for cataract surgery systems.",
+    line: "Investigated failures in mid-infrared laser fibers for cataract surgery, aligned sub-250 µm fibers, and built an interferometric protocol for profiling fiber end faces.",
   },
   {
     role: "Biomedical Engineering Intern",
     org: "Microvascular Therapeutics, Tucson, Arizona",
     when: "2024",
-    line: "Designed and toleranced components for a drug pressurization system and manufactured ultrasound contrast agents in an ISO Class 7 cleanroom.",
+    line: "Designed and toleranced parts for a vial pressurization system built for 100,000+ vials a month, and made ultrasound contrast agents in an ISO Class 7 cleanroom.",
   },
 ];
 
@@ -53,28 +53,33 @@ export const featured: Project = {
 };
 
 // Skills grouped by area: the only place skills are listed on the Professional page (not under each role).
-// Grouped by application, picked by Abhiman on 2026-12-07 (he dropped Root cause analysis everywhere). He adds, removes and renames.
+// Regrouped 2026-12-09 around the fields in his Summer 2027 search (computational imaging, near-eye displays,
+// silicon photonics, semiconductor metrology) and named in common job-posting wording. Only skills he has used.
 export type SkillArea = { area: string; skills: string[] };
 
 export const skillAreas: SkillArea[] = [
   {
-    area: "Lasers & Fibers",
-    skills: ["Laser systems", "Fiber coupling", "Optical fiber characterization", "Beam profiling"],
+    area: "Optical Design & Simulation",
+    skills: ["Polarization ray tracing", "Mueller & Jones calculus", "Physical optics modeling", "AR waveguide modeling", "FRED", "Zemax OpticStudio"],
   },
   {
-    area: "Optical Testing",
-    skills: ["Optical alignment", "Interferometry", "Polarization imaging"],
+    area: "Computational Imaging",
+    skills: ["Physically based rendering", "GPU computing", "Image processing", "Polarization imaging"],
   },
   {
-    area: "Rendering & Simulation",
-    skills: ["Polarization ray tracing", "Physically based rendering", "Computational optics", "GPU kernel optimization", "Image processing"],
+    area: "Optical Metrology & Test",
+    skills: ["Interferometry", "Polarimetry", "Optical alignment", "Beam profiling", "MTF analysis"],
   },
   {
-    area: "Software",
-    skills: ["Python", "MATLAB", "Git", "AI coding agents (Claude Code, Codex)"],
+    area: "Fiber Optics & Lasers",
+    skills: ["Fiber coupling", "Optical fiber characterization", "Laser systems", "Class 4 laser safety"],
   },
   {
-    area: "Hardware & Documentation",
+    area: "Programming",
+    skills: ["Python", "MATLAB", "C++", "Git", "AI coding agents (Claude Code, Codex)"],
+  },
+  {
+    area: "Mechanical & Manufacturing",
     skills: ["SOLIDWORKS", "GD&T", "Cleanroom manufacturing", "Technical writing"],
   },
 ];
